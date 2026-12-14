@@ -1,0 +1,111 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="vrp-arch-v2" name="VRP AWS Architecture v2">
+    <mxGraphModel dx="1300" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="&lt;b&gt;Kiến trúc hệ thống tối ưu tuyến đường giao hàng (VRP) trên AWS&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="300" y="15" width="600" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="vpc" value="VPC (us-east-1, subnet public)" style="rounded=1;arcSize=6;dashed=1;fillColor=none;strokeColor=#5F5E5A;verticalAlign=top;align=left;spacingLeft=10;spacingTop=3;fontSize=11;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="735" y="222" width="210" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="ops" value="Giám sát, phân quyền và quy ước vận hành" style="rounded=1;arcSize=8;dashed=1;fillColor=none;strokeColor=#5F5E5A;verticalAlign=top;align=left;spacingLeft=10;spacingTop=3;fontSize=11;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="20" y="630" width="1190" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="client" value="&lt;b&gt;Client&lt;/b&gt;&lt;br&gt;Web / Postman / CLI" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontColor=#444441;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="115" width="130" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="note" value="Phản hồi cho client:&lt;br&gt;POST → 202 + job_id&lt;br&gt;GET → 200 + presigned URL (202 nếu chưa xong)" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=10;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="20" y="185" width="200" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="apigw" value="&lt;b&gt;API Gateway&lt;/b&gt;&lt;br&gt;POST, GET /jobs" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#3C3489;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="320" y="115" width="170" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="getjob" value="&lt;b&gt;Lambda get-job&lt;/b&gt;&lt;br&gt;Đọc trạng thái, tạo presigned URL" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#3C3489;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="150" y="255" width="170" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="submit" value="&lt;b&gt;Lambda submit-job&lt;/b&gt;&lt;br&gt;Tạo job, upload input, gọi Batch" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#3C3489;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="415" y="255" width="170" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="ecr" value="&lt;b&gt;Amazon ECR&lt;/b&gt;&lt;br&gt;Docker image (OR-Tools)" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="755" y="85" width="170" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="batch" value="&lt;b&gt;AWS Batch&lt;/b&gt;&lt;br&gt;Fargate + OR-Tools&lt;br&gt;(Haversine distance matrix)" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#3C3489;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="755" y="255" width="170" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="eb" value="&lt;b&gt;EventBridge&lt;/b&gt;&lt;br&gt;Bắt Batch job FAILED" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;fillColor=#FAECE7;strokeColor=#993C1D;fontColor=#712B13;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="255" width="150" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="upd" value="&lt;b&gt;Lambda update-status&lt;/b&gt;&lt;br&gt;Ghi status = FAILED" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#3C3489;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="488" width="150" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="s3" value="&lt;b&gt;S3 bucket&lt;/b&gt;&lt;br&gt;inputs, routes.json, map.html" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="150" y="460" width="170" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="ddb" value="&lt;b&gt;DynamoDB&lt;/b&gt;&lt;br&gt;VRPJobs (PK: job_id, status)&lt;br&gt;PENDING / RUNNING /&lt;br&gt;SUCCEEDED / FAILED" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="400" y="460" width="210" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="cw" value="&lt;b&gt;CloudWatch&lt;/b&gt;&lt;br&gt;Logs, metrics, alarm (Lambda + Batch)" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontColor=#444441;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="660" width="300" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="iam" value="&lt;b&gt;IAM LabRole&lt;/b&gt;&lt;br&gt;Dùng chung: Lambda, Batch job role, execution role" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontColor=#444441;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="370" y="660" width="380" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="tags" value="&lt;b&gt;Quy ước&lt;/b&gt;&lt;br&gt;Tag Project / Owner, region us-east-1, TTL dọn dữ liệu" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontColor=#444441;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="780" y="660" width="410" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e1" value="" style="endArrow=block;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="client" target="apigw">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" value="" style="endArrow=block;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.7;exitDx=0;exitDy=0;entryX=0;entryY=0.7;entryDx=0;entryDy=0;" edge="1" parent="1" source="client" target="apigw">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2g" value="" style="endArrow=block;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="apigw" target="getjob">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="371" y="215"/><mxPoint x="235" y="215"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e2p" value="" style="endArrow=block;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.7;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="apigw" target="submit">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="439" y="215"/><mxPoint x="500" y="215"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e3a" value="" style="endArrow=block;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0.314;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="submit" target="ddb">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3b" value="" style="endArrow=block;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;jumpStyle=arc;jumpSize=8;exitX=0.1;exitY=1;exitDx=0;exitDy=0;entryX=0.882;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="submit" target="s3">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="432" y="400"/><mxPoint x="300" y="400"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e4" value="" style="endArrow=block;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="submit" target="batch">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="" style="endArrow=block;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ecr" target="batch">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6a" value="" style="startArrow=block;endArrow=block;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="batch" target="s3">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="882" y="600"/><mxPoint x="235" y="600"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e6b" value="" style="endArrow=block;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.35;entryDx=0;entryDy=0;" edge="1" parent="1" source="batch" target="ddb">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="797" y="491"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e8a" value="" style="endArrow=block;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="getjob" target="ddb">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="370" y="290"/><mxPoint x="370" y="505"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e8b" value="" style="endArrow=block;html=1;rounded=0;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="getjob" target="s3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e9" value="" style="endArrow=block;html=1;rounded=0;dashed=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="batch" target="eb">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e10" value="" style="endArrow=block;html=1;rounded=0;dashed=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="eb" target="upd">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e11" value="" style="endArrow=block;html=1;rounded=0;dashed=1;fontSize=11;labelBackgroundColor=#ffffff;jumpStyle=arc;jumpSize=8;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.7;entryDx=0;entryDy=0;" edge="1" parent="1" source="upd" target="ddb">
+          <mxGeometry x="-0.55" relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

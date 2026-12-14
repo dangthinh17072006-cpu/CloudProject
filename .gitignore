@@ -1,0 +1,22 @@
+# Credentials - NEVER commit
+*.pem
+*.ppk
+labsuser.*
+.env
+.aws/
+credentials
+config.local
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Output generated locally
+out/
+*.zip
