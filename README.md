@@ -12,7 +12,7 @@ trên AWS Batch (Fargate), hiển thị tuyến đường trên bản đồ.
 |---|---|
 | Sơ đồ kiến trúc | `docs/vrp-aws-architecture-v3.drawio` (mở bằng app.diagrams.net) |
 | Hạ tầng nền tảng | S3, DynamoDB `VRPJobs`, ECR, AWS Batch (Fargate), job thử `hello-test` |
-| Tag | `Project=VRP`, `Owner=<tên>` |
+| Tag | `Project=DeliveryRouteOptimization`, `Owner=<GroupPT>` |
 
 
 ## Kiến trúc
