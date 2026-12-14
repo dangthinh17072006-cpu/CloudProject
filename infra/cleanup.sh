@@ -6,8 +6,8 @@ export AWS_REGION=us-east-1
 export AWS_DEFAULT_REGION=us-east-1
 ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
 BUCKET="vrp-ortools-${ACCOUNT_ID}-us-east-1"
-CE_NAME="vrp-fargate-ce"      # sua cho khop ten ban da tao
-QUEUE_NAME="vrp-fargate"      # sua cho khop ten ban da tao
+CE_NAME="vrp-fargat"      
+QUEUE_NAME="vrp-queue"     
 
 read -r -p "Xoa TOAN BO tai nguyen VRP trong tai khoan ${ACCOUNT_ID}? (go 'yes'): " ANS
 [ "$ANS" = "yes" ] || { echo "Huy."; exit 0; }
