@@ -1,7 +1,7 @@
 # Delivery Route Optimization (VRP) with OR-Tools on AWS Batch/Lambda
 
 Môn: Cloud Computing đợt 2, HK1 2026-2027. GVHD: Huỳnh Xuân Phụng.
-Nhóm: [Tên nhóm] - [Tên 1 - MSSV], [Tên 2 - MSSV]
+Nhóm: [Delivery Route Optimization] - [Đặng Tấn Phúc Thịnh - 24110135]
 
 Giải bài toán định tuyến xe có ràng buộc tải trọng và cửa sổ thời gian bằng OR-Tools, chạy trong container
 trên AWS Batch (Fargate), hiển thị tuyến đường trên bản đồ.
