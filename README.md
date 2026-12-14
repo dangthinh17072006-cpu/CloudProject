@@ -22,14 +22,6 @@ trên AWS Batch (Fargate), hiển thị tuyến đường trên bản đồ.
 - Tra cứu: `GET /jobs/{id}` → Lambda `get-job` → DynamoDB → presigned URL.
 - Lỗi: EventBridge bắt Batch job `FAILED` → Lambda `update-status` ghi `FAILED`.
 
-## Dựng hạ tầng (AWS Learner Lab, CloudShell, region us-east-1)
-
-```bash
-git clone https://github.com/<tên-github>/CloudProject.git
-cd CloudProject
-OWNER="Ten Ban" bash infra/setup.sh
-```
-
 Script tạo S3 bucket (chặn truy cập công khai), bảng DynamoDB `VRPJobs` (on-demand), ECR repository,
 Batch compute environment (Fargate), job queue và job definition `vrp-hello`. Mọi tài nguyên gắn tag.
 Kiểm tra bằng job thử:
