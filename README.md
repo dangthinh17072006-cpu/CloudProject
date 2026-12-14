@@ -13,8 +13,7 @@ trên AWS Batch (Fargate), hiển thị tuyến đường trên bản đồ.
 | Sơ đồ kiến trúc | `docs/vrp-aws-architecture-v3.drawio` (mở bằng app.diagrams.net) |
 | Hạ tầng nền tảng | S3, DynamoDB `VRPJobs`, ECR, AWS Batch (Fargate), job thử `hello-test` |
 | Tag | `Project=VRP`, `Owner=<tên>` |
-| Worklog | `worklog/week1.md` |
-| Khai báo AI | `docs/AI_USAGE.md` |
+
 
 ## Kiến trúc
 
@@ -36,7 +35,7 @@ Batch compute environment (Fargate), job queue và job definition `vrp-hello`. M
 Kiểm tra bằng job thử:
 
 ```bash
-aws batch submit-job --job-name hello-test --job-queue vrp-fargate --job-definition vrp-hello
+aws batch submit-job --job-name hello-test --job-queue vrp-queue --job-definition vrp-hello
 ```
 
 ## Dọn dẹp
@@ -49,7 +48,3 @@ bash infra/cleanup.sh
 
 - Region cố định `us-east-1`. Chỉ dùng LabRole.
 - Không commit credentials, `labsuser.pem`, mật khẩu hay API key.
-
-## Khai báo sử dụng AI
-
-Xem `docs/AI_USAGE.md`.
