@@ -7,7 +7,7 @@ set -euo pipefail
 
 export AWS_REGION=us-east-1
 export AWS_DEFAULT_REGION=us-east-1
-PROJECT=VRP
+PROJECT=DeliveryRouteOptimization
 ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
 LABROLE_ARN="arn:aws:iam::${ACCOUNT_ID}:role/LabRole"
 
