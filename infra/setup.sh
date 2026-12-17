@@ -11,7 +11,7 @@ PROJECT=DeliveryRouteOptimization
 ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
 LABROLE_ARN="arn:aws:iam::${ACCOUNT_ID}:role/LabRole"
 
-BUCKET="vrp-ortools-${ACCOUNT_ID}-us-east-1"
+BUCKET="${BUCKET:-delivery-route-optimization-grouppt}"
 TABLE="VRPJobs"
 REPO="vrp-ortools-solver"
 CE_NAME="vrp-fargat"

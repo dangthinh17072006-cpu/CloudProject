@@ -5,7 +5,7 @@ set -uo pipefail
 export AWS_REGION=us-east-1
 export AWS_DEFAULT_REGION=us-east-1
 ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
-BUCKET="vrp-ortools-${ACCOUNT_ID}-us-east-1"
+BUCKET="${BUCKET:-delivery-route-optimization-grouppt}"
 CE_NAME="vrp-fargat"      
 QUEUE_NAME="vrp-queue"     
 
