@@ -1,0 +1,47 @@
+Account: 695095580252
+Region: us-east-1
+Time: Wed Dec 23 05:16:28 PM UTC 2026
+
+[PASS] JSON hong (mong doi 400, nhan 400)
+Body: {abc
+Response: {"error": "Invalid JSON body"}
+
+[PASS] body la so (mong doi 400, nhan 400)
+Body: 5
+Response: {"error": "Body phai la mot JSON object"}
+
+[PASS] orders rong (mong doi 400, nhan 400)
+Body: {"depot":{"lat":10.85,"lon":106.77},"orders":[]}
+Response: {"error": "'orders' phai la danh sach tu 1 den 200 phan tu"}
+
+[PASS] depot rong (mong doi 400, nhan 400)
+Body: {"depot":{},"orders":[{"lat":10.80,"lon":106.70}]}
+Response: {"error": "depot can lat (-90..90) va lon (-180..180) la so"}
+
+[PASS] order thieu lat lon (mong doi 400, nhan 400)
+Body: {"depot":{"lat":10.85,"lon":106.77},"orders":[{}]}
+Response: {"error": "orders[0] can lat (-90..90) va lon (-180..180) la so"}
+
+[PASS] order la so (mong doi 400, nhan 400)
+Body: {"depot":{"lat":10.85,"lon":106.77},"orders":[1]}
+Response: {"error": "orders[0] phai la object"}
+
+[PASS] time_window la chu (mong doi 400, nhan 400)
+Body: {"depot":{"lat":10.85,"lon":106.77},"orders":[{"lat":10.80,"lon":106.70,"time_window":["a",1]}]}
+Response: {"error": "orders[0].time_window phai la [start, end], so nguyen 0..86400, start <= end"}
+
+[PASS] time_window nguoc (mong doi 400, nhan 400)
+Body: {"depot":{"lat":10.85,"lon":106.77},"orders":[{"lat":10.80,"lon":106.70,"time_window":[100,1]}]}
+Response: {"error": "orders[0].time_window phai la [start, end], so nguyen 0..86400, start <= end"}
+
+[PASS] num_vehicles bang 0 (mong doi 400, nhan 400)
+Body: {"depot":{"lat":10.85,"lon":106.77},"orders":[{"lat":10.80,"lon":106.70}],"num_vehicles":0}
+Response: {"error": "'num_vehicles' phai la so nguyen tu 1 den 50"}
+
+[PASS] demand am (mong doi 400, nhan 400)
+Body: {"depot":{"lat":10.85,"lon":106.77},"orders":[{"lat":10.80,"lon":106.70,"demand":-1}]}
+Response: {"error": "orders[0].demand phai la so nguyen >= 0"}
+
+[PASS] hop le (mong doi 202, nhan 202)
+Body: {"depot":{"lat":10.85,"lon":106.77},"orders":[{"lat":10.80,"lon":106.70}]}
+Response: {"job_id": "26525b7f", "batch_job_id": "0061f994-5387-497f-ba69-cd87ba55a682", "status": "PENDING"}

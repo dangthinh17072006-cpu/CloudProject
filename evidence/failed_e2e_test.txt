@@ -1,0 +1,14 @@
+695095580252
+us-east-1
+Wed Dec 23 05:18:36 PM UTC 2026
+POST {"depot":{"lat":10.85,"lon":106.77},"orders":[{"lat":10.80,"lon":106.70,"time_window":[0,1]}]}
+{"job_id": "8dd97c7d", "batch_job_id": "91b55e32-f33a-4571-add2-0a1c0eface20", "status": "PENDING"}
+--- GET /jobs/8dd97c7d
+{"created_at": "2026-12-23T17:17:16.539695+00:00", "error_reason": "Essential container in task exited", "input_key": "jobs/8dd97c7d/input.json", "job_id": "8dd97c7d", "status": "FAILED", "updated_at": "2026-12-23T17:17:58.258660+00:00"}
+--- Batch log
+Traceback (most recent call last):	  File "/app/solver.py", line 211, in <module>	    main()	  File "/app/solver.py", line 184, in main	    result = solve_cvrptw(data)	             ^^^^^^^^^^^^^^^^^^	  File "/app/solver.py", line 95, in solve_cvrptw	    raise RuntimeError("Khong tim thay nghiem kha thi cho bo rang buoc hien tai.")	RuntimeError: Khong tim thay nghiem kha thi cho bo rang buoc hien tai.
+--- Lambda vrp-update-status log
+2026-12-23T17:17:57.807000+00:00 2026/12/23/[$LATEST]fed276e8a082453d86d4af12251ecab0 INIT_START Runtime Version: python:3.12.mainlinev2.v86	Runtime Version ARN: arn:aws:lambda:us-east-1::runtime:9d15a516fef11563a8c452bd8d3fe5a5a120b73013e74783e925235557467534
+2026-12-23T17:17:58.247000+00:00 2026/12/23/[$LATEST]fed276e8a082453d86d4af12251ecab0 START RequestId: ee4ee273-c4f1-4460-85df-91698d813342 Version: $LATEST
+2026-12-23T17:17:58.618000+00:00 2026/12/23/[$LATEST]fed276e8a082453d86d4af12251ecab0 END RequestId: ee4ee273-c4f1-4460-85df-91698d813342
+2026-12-23T17:17:58.618000+00:00 2026/12/23/[$LATEST]fed276e8a082453d86d4af12251ecab0 REPORT RequestId: ee4ee273-c4f1-4460-85df-91698d813342	Duration: 370.57 ms	Billed Duration: 808 ms	Memory Size: 128 MB	Max Memory Used: 90 MB	Init Duration: 437.23 ms
