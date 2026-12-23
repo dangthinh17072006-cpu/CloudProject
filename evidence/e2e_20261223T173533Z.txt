@@ -1,0 +1,43 @@
+Account: 695095580252
+Region: us-east-1
+Time: Wed Dec 23 05:35:34 PM UTC 2026
+--- Lambda dang trien khai
+vrp-get-job	2026-12-23T17:16:06.000+0000
+vrp-submit-job	2026-12-23T17:15:58.000+0000
+vrp-update-status	2026-12-17T18:17:15.000+0000
+
+=== Job hop le (mong doi SUCCEEDED)
+POST {"depot":{"lat":10.85,"lon":106.77},"orders":[{"lat":10.80,"lon":106.70}]}
+{"job_id": "8cf1ca6a", "batch_job_id": "ea5d35f1-0ebe-4afe-8809-8e94a109a2a1", "status": "PENDING"}
+17:35:38 PENDING
+17:35:53 PENDING
+17:36:08 RUNNING
+17:36:23 SUCCEEDED
+GET /jobs/8cf1ca6a
+{"created_at": "2026-12-23T17:35:36.560178+00:00", "input_key": "jobs/8cf1ca6a/input.json", "job_id": "8cf1ca6a", "map_key": "jobs/8cf1ca6a/map.html", "result_key": "jobs/8cf1ca6a/result.json", "status": "SUCCEEDED", "total_distance": 18906.0, "updated_at": "2026-12-23T17:36:18.041765+00:00", "result_url": "https://delivery-route-optimization-grouppt.s3.amazonaws.com/jobs/8cf1ca6a/result.json?<da-an>", "map_url": "https://delivery-route-optimization-grouppt.s3.amazonaws.com/jobs/8cf1ca6a/map.html?<da-an>"}
+[PASS] Job hop le: trang thai SUCCEEDED
+[PASS] Job hop le: tai duoc result_url
+[PASS] Job hop le: tai duoc map_url
+--- CloudWatch: Batch log
+Job 8cf1ca6a SUCCEEDED. Distance: 18906m
+
+=== Ep FAILED (mong doi FAILED)
+POST {"depot":{"lat":10.85,"lon":106.77},"orders":[{"lat":10.80,"lon":106.70,"time_window":[0,1]}]}
+{"job_id": "cef1f0f8", "batch_job_id": "aa8ef906-6510-48a0-891b-e9b63bff5a7c", "status": "PENDING"}
+17:36:46 PENDING
+17:37:01 PENDING
+17:37:16 PENDING
+17:37:31 RUNNING
+17:37:46 FAILED
+GET /jobs/cef1f0f8
+{"created_at": "2026-12-23T17:36:45.891035+00:00", "error_reason": "Essential container in task exited", "input_key": "jobs/cef1f0f8/input.json", "job_id": "cef1f0f8", "status": "FAILED", "updated_at": "2026-12-23T17:37:31.916090+00:00"}
+[PASS] Ep FAILED: trang thai FAILED
+--- CloudWatch: Batch log
+Traceback (most recent call last):	  File "/app/solver.py", line 211, in <module>	    main()	  File "/app/solver.py", line 184, in main	    result = solve_cvrptw(data)	             ^^^^^^^^^^^^^^^^^^	  File "/app/solver.py", line 95, in solve_cvrptw	    raise RuntimeError("Khong tim thay nghiem kha thi cho bo rang buoc hien tai.")	RuntimeError: Khong tim thay nghiem kha thi cho bo rang buoc hien tai.
+--- CloudWatch: Lambda vrp-update-status
+2026-12-23T17:37:31.393000+00:00 2026/12/23/[$LATEST]bbad8d692d6c4f15b6f38392a96df03c INIT_START Runtime Version: python:3.12.mainlinev2.v86	Runtime Version ARN: arn:aws:lambda:us-east-1::runtime:9d15a516fef11563a8c452bd8d3fe5a5a120b73013e74783e925235557467534
+2026-12-23T17:37:31.909000+00:00 2026/12/23/[$LATEST]bbad8d692d6c4f15b6f38392a96df03c START RequestId: edba9e45-ce4c-4bdf-a8b0-d045faa55b7b Version: $LATEST
+2026-12-23T17:37:32.216000+00:00 2026/12/23/[$LATEST]bbad8d692d6c4f15b6f38392a96df03c END RequestId: edba9e45-ce4c-4bdf-a8b0-d045faa55b7b
+2026-12-23T17:37:32.217000+00:00 2026/12/23/[$LATEST]bbad8d692d6c4f15b6f38392a96df03c REPORT RequestId: edba9e45-ce4c-4bdf-a8b0-d045faa55b7b	Duration: 307.08 ms	Billed Duration: 819 ms	Memory Size: 128 MB	Max Memory Used: 90 MB	Init Duration: 511.75 ms
+
+KET QUA: PASS
