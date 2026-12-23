@@ -1,0 +1,7 @@
+HTTP/2 400 
+date: Wed, 23 Dec 2026 16:32:11 GMT
+content-type: application/json
+content-length: 47
+apigw-requestid: I2OduikFIAMEMbA=
+
+{"error": "Thieu truong 'depot' hoac 'orders'"}

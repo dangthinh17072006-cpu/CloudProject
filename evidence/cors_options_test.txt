@@ -1,0 +1,8 @@
+HTTP/2 204 
+date: Wed, 23 Dec 2026 16:30:06 GMT
+access-control-allow-origin: *
+access-control-allow-methods: GET,OPTIONS,POST
+access-control-allow-headers: authorization,content-type
+access-control-max-age: 0
+apigw-requestid: I2OKRhR4IAMEZGA=
+

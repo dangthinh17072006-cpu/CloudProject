@@ -1,0 +1,7 @@
+{
+    "UserId": "AROA2DVXM2ZOHH2ZFKVYB:user5788372=24110135@student.hcmute.edu.vn",
+    "Account": "695095580252",
+    "Arn": "arn:aws:sts::695095580252:assumed-role/voclabs/user5788372=24110135@student.hcmute.edu.vn"
+}
+Wed Dec 23 04:15:37 PM UTC 2026
+Region: us-east-1
