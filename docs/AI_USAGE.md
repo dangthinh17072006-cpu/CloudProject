@@ -49,3 +49,34 @@ Nhận thấy kiến trúc do AI gợi ý quá cồng kềnh, tốn nhiều chi 
 2. Tự chạy lệnh cập nhật biến môi trường cho cả 3 hàm Lambda, đăng ký `vrp-solver-jobdef:2` trên AWS Batch, và đồng bộ lại biến `BUCKET` trong file `infra/deploy.sh`.
 3. Xử lý lỗi dán lệnh trên CloudShell (`No host part in the URL` do chưa gán biến `$API`, kẹt dấu nhắc `>` do dán đè câu lệnh) bằng cách gán lại biến `API="https://y3oxbzxoxk.execute-api.us-east-1.amazonaws.com"` và chạy tách riêng từng lệnh.
 4. Thực hiện kiểm thử End-to-End thực tế với bộ dữ liệu mẫu (2 xe, 3 đơn hàng tại TP.HCM): xác nhận Batch job `48d31204-dae5-4fa6-b5d2-80ac0343b055` (`job_id: 60834b0e`) đạt trạng thái `SUCCEEDED` sau ~43 giây với `total_distance: 8780.0`, kiểm tra đầy đủ file `result.json` và mở thành công bản đồ `map.html` từ Pre-signed URL.
+
+
+
+---
+## Week 3: Benchmark heuristic, bảo mật S3, validate/CORS và giám sát lỗi
+---
+### 1. Công cụ sử dụng
+- **Gemini** & **Claude** *(hỗ trợ giải thích thuật toán, rà soát cấu hình AWS CLI và gợi ý cấu trúc kiểm thử)*
+
+### 2. Prompt đã nhập
+> "Hướng dẫn kiểm thử và hoàn thiện dự án CVRPTW trên AWS:
+> 1. Benchmark các chiến lược khởi tạo OR-Tools trên bộ dữ liệu cố định 20, 30, 40, 50 điểm.
+> 2. Kiểm tra cấu hình S3 Block Public Access.
+> 3. Kiểm thử validate dữ liệu đầu vào và CORS của HTTP API.
+> 4. Tạo tình huống AWS Batch `FAILED` và xác nhận EventBridge kích hoạt Lambda cập nhật DynamoDB.
+> 5. Lưu log triển khai và kết quả kiểm thử vào `evidence/` để có thể đối chiếu."
+
+### 3. Kết quả AI tạo ra (Tóm tắt)
+- **Benchmark heuristic (`scripts/benchmark_heuristics.py`):** Gợi ý kịch bản sinh dữ liệu giả lập có seed, ma trận khoảng cách Euclidean và ràng buộc tải trọng/cửa sổ thời gian; so sánh 4 cấu hình (`PATH_CHEAPEST_ARC` không GLS, `PATH_CHEAPEST_ARC + GLS`, `SAVINGS + GLS`, `PARALLEL_CHEAPEST_INSERTION + GLS`) ở 20/30/40/50 điểm với giới hạn tìm kiếm 10 giây/cấu hình.
+- **Bảo mật S3:** Hướng dẫn kiểm tra và trích xuất cấu hình Block Public Access của S3 bucket (`BlockPublicAcls`, `IgnorePublicAcls`, `BlockPublicPolicy`, `RestrictPublicBuckets`).
+- **Validate input & CORS:** Gợi ý logic kiểm tra đầu vào trong `lambdas/submit_job.py` (JSON object, `depot`, danh sách 1–200 `orders`, tọa độ, `time_window`, `demand`) và cấu hình CORS trên HTTP API trong `infra/deploy.sh` (`origin: *`, methods `GET, POST, OPTIONS`, headers `content-type, authorization`).
+- **Giám sát lỗi & E2E:** Đề xuất kịch bản ép lỗi AWS Batch để kiểm chứng luồng EventBridge $\rightarrow$ Lambda `vrp-update-status` $\rightarrow$ DynamoDB, cùng script kiểm thử tự động `scripts/e2e_test.sh` và cơ chế ghi log triển khai tự động vào `evidence/deploy/`.
+
+### 4. Phần sinh viên đã tự điều chỉnh & triển khai thực tế
+1. **Chạy benchmark & lưu bằng chứng:** Thực thi `scripts/benchmark_heuristics.py` và lưu kết quả đối chiếu tại `evidence/benchmark_results.csv` và `evidence/benchmark.md` *(dữ liệu tổng hợp giả lập, không phải tọa độ GPS thực tế; thời gian chạy GLS xấp xỉ giới hạn 10 giây là thời gian tìm kiếm có giới hạn, không phải thời gian tối ưu toàn cục)*.
+2. **Xác minh bảo mật S3, Validate & CORS:**
+   - Kiểm tra trực tiếp `evidence/s3_public_access.json`: cả 4 cờ bảo mật public access đều là `true`.
+   - Kiểm thử tự động validation qua `evidence/validate_test.txt`: **10/10 ca PASS** (9 ca dữ liệu sai trả HTTP `400`, ca hợp lệ trả HTTP `202`).
+   - Kiểm thử preflight qua `evidence/cors_options_test.txt`: `OPTIONS` trả HTTP `204` kèm đầy đủ header CORS *(ghi nhận hạn chế: `AllowOrigins: *` chỉ phù hợp demo, khi triển khai thực tế cần giới hạn về domain frontend)*.
+3. **Kiểm chứng luồng lỗi AWS Batch & CloudWatch:** Lưu kết quả job thử tại `evidence/batch_fail_submit.json` và `evidence/batch_fail_status.json` (xác nhận Batch `FAILED` do container thoát lỗi). Trong `evidence/e2e_20261223T173533Z.txt`, ca ép lỗi qua API cho thấy solver không tìm được nghiệm khả thi, Batch chuyển `FAILED`, `GET` phản ánh đúng `FAILED` và log Lambda `vrp-update-status` xuất hiện trên CloudWatch.
+4. **Kiểm thử E2E & đối chiếu deploy:** Chạy `scripts/e2e_test.sh` (tự động che phần chữ ký trong pre-signed URL khi ghi log); `evidence/e2e_20261223T173533Z.txt` xác nhận ca hợp lệ `SUCCEEDED` (tải được `result.json`, `map.html`) và ca lỗi `FAILED`, kết luận **`KET QUA: PASS`**. Với triển khai ngày 24/12/2026 (`evidence/deploy/`), sau một lần deploy lỗi thì lần chạy lại đã thành công (metadata ghi nhận Account `695095580252`, region `us-east-1` và endpoint HTTP API của dự án).
