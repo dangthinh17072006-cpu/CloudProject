@@ -1,4 +1,3 @@
-
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
@@ -177,6 +176,11 @@ else
     echo "Reusing API: $API_ID"
 fi
 
+# CORS (cau hinh tren HTTP API de tao lai API khong bi mat)
+aws apigatewayv2 update-api \
+    --api-id "$API_ID" \
+    --cors-configuration '{"AllowOrigins":["*"],"AllowMethods":["GET","POST","OPTIONS"],"AllowHeaders":["content-type","authorization"]}'
+
 SUBMIT_ARN="$(aws lambda get-function \
     --function-name vrp-submit-job \
     --query Configuration.FunctionArn --output text)"
@@ -253,7 +257,7 @@ fi
 # Create or update default stage
 STAGE="$(aws apigatewayv2 get-stages \
     --api-id "$API_ID" \
-    --query "Items[?StageName=='\\$default'].StageName | [0]" \
+    --query "Items[?StageName=='\$default'].StageName | [0]" \
     --output text)"
 
 if [ -z "$STAGE" ] || [ "$STAGE" = "None" ]; then
