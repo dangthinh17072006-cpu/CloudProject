@@ -1,0 +1,14 @@
+Account ID: 695095580252
+Region: us-east-1
+Start UTC: 2026-12-24T16:17:15Z
+Git commit: 4f710c8c524d68866d50be88af1b665078f8d839
+Bucket: delivery-route-optimization-grouppt
+Repository: /home/cloudshell-user/CloudProject
+==========================================
+DEPLOY STATUS: SUCCESS
+EXIT CODE: 0
+END UTC: 2026-12-24T16:18:24Z
+API ID: y3oxbzxoxk
+ENDPOINT: https://y3oxbzxoxk.execute-api.us-east-1.amazonaws.com
+LOG FILE: /home/cloudshell-user/CloudProject/evidence/deploy/deploy_20261224T161715Z.txt
+==========================================

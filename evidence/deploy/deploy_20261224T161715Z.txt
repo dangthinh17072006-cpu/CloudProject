@@ -1,0 +1,411 @@
+==========================================
+DELIVERY ROUTE OPTIMIZATION DEPLOY
+==========================================
+Account ID: 695095580252
+Region: us-east-1
+Start UTC: 2026-12-24T16:17:15Z
+Git commit: 4f710c8c524d68866d50be88af1b665078f8d839
+Bucket: delivery-route-optimization-grouppt
+Repository: /home/cloudshell-user/CloudProject
+Account: 695095580252
+Region: us-east-1
+Start: 2026-12-24T16:17:15Z
+[1/5] Packaging Lambda functions...
+[2/5] Deploying Lambda functions...
+Updating vrp-submit-job...
+{
+    "FunctionName": "vrp-submit-job",
+    "FunctionArn": "arn:aws:lambda:us-east-1:695095580252:function:vrp-submit-job",
+    "Runtime": "python3.12",
+    "Role": "arn:aws:iam::695095580252:role/LabRole",
+    "Handler": "submit_job.lambda_handler",
+    "CodeSize": 2081,
+    "Description": "",
+    "Timeout": 30,
+    "MemorySize": 128,
+    "LastModified": "2026-12-24T16:17:18.000+0000",
+    "CodeSha256": "hD0uJVczr5+t5epfBNhiOZigmYWUm++xYMZY7kK362E=",
+    "Version": "$LATEST",
+    "Environment": {
+        "Variables": {
+            "S3_BUCKET": "delivery-route-optimization-grouppt",
+            "DDB_TABLE": "VRPJobs",
+            "JOB_QUEUE": "vrp-queue",
+            "JOB_DEF": "vrp-solver-jobdef"
+        }
+    },
+    "TracingConfig": {
+        "Mode": "PassThrough"
+    },
+    "RevisionId": "77d6cd98-9421-424a-934d-694d13ca6fb2",
+    "State": "Active",
+    "LastUpdateStatus": "InProgress",
+    "LastUpdateStatusReason": "The function is being created.",
+    "LastUpdateStatusReasonCode": "Creating",
+    "PackageType": "Zip",
+    "Architectures": [
+        "x86_64"
+    ],
+    "EphemeralStorage": {
+        "Size": 512
+    },
+    "SnapStart": {
+        "ApplyOn": "None",
+        "OptimizationStatus": "Off"
+    },
+    "RuntimeVersionConfig": {
+        "RuntimeVersionArn": "arn:aws:lambda:us-east-1::runtime:9d15a516fef11563a8c452bd8d3fe5a5a120b73013e74783e925235557467534"
+    },
+    "LoggingConfig": {
+        "LogFormat": "Text",
+        "LogGroup": "/aws/lambda/vrp-submit-job"
+    }
+}
+{
+    "FunctionName": "vrp-submit-job",
+    "FunctionArn": "arn:aws:lambda:us-east-1:695095580252:function:vrp-submit-job",
+    "Runtime": "python3.12",
+    "Role": "arn:aws:iam::695095580252:role/LabRole",
+    "Handler": "submit_job.lambda_handler",
+    "CodeSize": 2081,
+    "Description": "",
+    "Timeout": 30,
+    "MemorySize": 128,
+    "LastModified": "2026-12-24T16:17:25.000+0000",
+    "CodeSha256": "hD0uJVczr5+t5epfBNhiOZigmYWUm++xYMZY7kK362E=",
+    "Version": "$LATEST",
+    "Environment": {
+        "Variables": {
+            "S3_BUCKET": "delivery-route-optimization-grouppt",
+            "DDB_TABLE": "VRPJobs",
+            "JOB_QUEUE": "vrp-queue",
+            "JOB_DEF": "vrp-solver-jobdef"
+        }
+    },
+    "TracingConfig": {
+        "Mode": "PassThrough"
+    },
+    "RevisionId": "4c211b57-4b3b-458e-976d-0ca55e88f9fb",
+    "State": "Active",
+    "LastUpdateStatus": "InProgress",
+    "LastUpdateStatusReason": "The function is being created.",
+    "LastUpdateStatusReasonCode": "Creating",
+    "PackageType": "Zip",
+    "Architectures": [
+        "x86_64"
+    ],
+    "EphemeralStorage": {
+        "Size": 512
+    },
+    "SnapStart": {
+        "ApplyOn": "None",
+        "OptimizationStatus": "Off"
+    },
+    "RuntimeVersionConfig": {
+        "RuntimeVersionArn": "arn:aws:lambda:us-east-1::runtime:9d15a516fef11563a8c452bd8d3fe5a5a120b73013e74783e925235557467534"
+    },
+    "LoggingConfig": {
+        "LogFormat": "Text",
+        "LogGroup": "/aws/lambda/vrp-submit-job"
+    }
+}
+Updating vrp-get-job...
+{
+    "FunctionName": "vrp-get-job",
+    "FunctionArn": "arn:aws:lambda:us-east-1:695095580252:function:vrp-get-job",
+    "Runtime": "python3.12",
+    "Role": "arn:aws:iam::695095580252:role/LabRole",
+    "Handler": "get_job.lambda_handler",
+    "CodeSize": 1069,
+    "Description": "",
+    "Timeout": 30,
+    "MemorySize": 128,
+    "LastModified": "2026-12-24T16:17:34.000+0000",
+    "CodeSha256": "O8cBSRm1fpTPurO1C2gzIuwzu1pJelXrs+fS7R6q7Ss=",
+    "Version": "$LATEST",
+    "Environment": {
+        "Variables": {
+            "S3_BUCKET": "delivery-route-optimization-grouppt",
+            "DDB_TABLE": "VRPJobs",
+            "JOB_QUEUE": "vrp-queue",
+            "JOB_DEF": "vrp-solver-jobdef"
+        }
+    },
+    "TracingConfig": {
+        "Mode": "PassThrough"
+    },
+    "RevisionId": "a27b8a85-d40d-4b98-9f4f-1097570036d1",
+    "State": "Active",
+    "LastUpdateStatus": "InProgress",
+    "LastUpdateStatusReason": "The function is being created.",
+    "LastUpdateStatusReasonCode": "Creating",
+    "PackageType": "Zip",
+    "Architectures": [
+        "x86_64"
+    ],
+    "EphemeralStorage": {
+        "Size": 512
+    },
+    "SnapStart": {
+        "ApplyOn": "None",
+        "OptimizationStatus": "Off"
+    },
+    "RuntimeVersionConfig": {
+        "RuntimeVersionArn": "arn:aws:lambda:us-east-1::runtime:9d15a516fef11563a8c452bd8d3fe5a5a120b73013e74783e925235557467534"
+    },
+    "LoggingConfig": {
+        "LogFormat": "Text",
+        "LogGroup": "/aws/lambda/vrp-get-job"
+    }
+}
+{
+    "FunctionName": "vrp-get-job",
+    "FunctionArn": "arn:aws:lambda:us-east-1:695095580252:function:vrp-get-job",
+    "Runtime": "python3.12",
+    "Role": "arn:aws:iam::695095580252:role/LabRole",
+    "Handler": "get_job.lambda_handler",
+    "CodeSize": 1069,
+    "Description": "",
+    "Timeout": 30,
+    "MemorySize": 128,
+    "LastModified": "2026-12-24T16:17:41.000+0000",
+    "CodeSha256": "O8cBSRm1fpTPurO1C2gzIuwzu1pJelXrs+fS7R6q7Ss=",
+    "Version": "$LATEST",
+    "Environment": {
+        "Variables": {
+            "S3_BUCKET": "delivery-route-optimization-grouppt",
+            "DDB_TABLE": "VRPJobs",
+            "JOB_QUEUE": "vrp-queue",
+            "JOB_DEF": "vrp-solver-jobdef"
+        }
+    },
+    "TracingConfig": {
+        "Mode": "PassThrough"
+    },
+    "RevisionId": "ba846a51-3ef4-4da4-933d-424f5d2b90d1",
+    "State": "Active",
+    "LastUpdateStatus": "InProgress",
+    "LastUpdateStatusReason": "The function is being created.",
+    "LastUpdateStatusReasonCode": "Creating",
+    "PackageType": "Zip",
+    "Architectures": [
+        "x86_64"
+    ],
+    "EphemeralStorage": {
+        "Size": 512
+    },
+    "SnapStart": {
+        "ApplyOn": "None",
+        "OptimizationStatus": "Off"
+    },
+    "RuntimeVersionConfig": {
+        "RuntimeVersionArn": "arn:aws:lambda:us-east-1::runtime:9d15a516fef11563a8c452bd8d3fe5a5a120b73013e74783e925235557467534"
+    },
+    "LoggingConfig": {
+        "LogFormat": "Text",
+        "LogGroup": "/aws/lambda/vrp-get-job"
+    }
+}
+Updating vrp-update-status...
+{
+    "FunctionName": "vrp-update-status",
+    "FunctionArn": "arn:aws:lambda:us-east-1:695095580252:function:vrp-update-status",
+    "Runtime": "python3.12",
+    "Role": "arn:aws:iam::695095580252:role/LabRole",
+    "Handler": "update_status.lambda_handler",
+    "CodeSize": 634,
+    "Description": "",
+    "Timeout": 30,
+    "MemorySize": 128,
+    "LastModified": "2026-12-24T16:17:49.000+0000",
+    "CodeSha256": "RA2NMaFIfzUpImOTkeAoO5BubOvbggPJpv6t+pLMIFI=",
+    "Version": "$LATEST",
+    "Environment": {
+        "Variables": {
+            "S3_BUCKET": "delivery-route-optimization-grouppt",
+            "DDB_TABLE": "VRPJobs",
+            "JOB_QUEUE": "vrp-queue",
+            "JOB_DEF": "vrp-solver-jobdef"
+        }
+    },
+    "TracingConfig": {
+        "Mode": "PassThrough"
+    },
+    "RevisionId": "04c5b7e3-7428-4f43-8e36-d95f09102b23",
+    "State": "Active",
+    "LastUpdateStatus": "InProgress",
+    "LastUpdateStatusReason": "The function is being created.",
+    "LastUpdateStatusReasonCode": "Creating",
+    "PackageType": "Zip",
+    "Architectures": [
+        "x86_64"
+    ],
+    "EphemeralStorage": {
+        "Size": 512
+    },
+    "SnapStart": {
+        "ApplyOn": "None",
+        "OptimizationStatus": "Off"
+    },
+    "RuntimeVersionConfig": {
+        "RuntimeVersionArn": "arn:aws:lambda:us-east-1::runtime:9d15a516fef11563a8c452bd8d3fe5a5a120b73013e74783e925235557467534"
+    },
+    "LoggingConfig": {
+        "LogFormat": "Text",
+        "LogGroup": "/aws/lambda/vrp-update-status"
+    }
+}
+{
+    "FunctionName": "vrp-update-status",
+    "FunctionArn": "arn:aws:lambda:us-east-1:695095580252:function:vrp-update-status",
+    "Runtime": "python3.12",
+    "Role": "arn:aws:iam::695095580252:role/LabRole",
+    "Handler": "update_status.lambda_handler",
+    "CodeSize": 634,
+    "Description": "",
+    "Timeout": 30,
+    "MemorySize": 128,
+    "LastModified": "2026-12-24T16:17:56.000+0000",
+    "CodeSha256": "RA2NMaFIfzUpImOTkeAoO5BubOvbggPJpv6t+pLMIFI=",
+    "Version": "$LATEST",
+    "Environment": {
+        "Variables": {
+            "S3_BUCKET": "delivery-route-optimization-grouppt",
+            "DDB_TABLE": "VRPJobs",
+            "JOB_QUEUE": "vrp-queue",
+            "JOB_DEF": "vrp-solver-jobdef"
+        }
+    },
+    "TracingConfig": {
+        "Mode": "PassThrough"
+    },
+    "RevisionId": "eee1d1ff-711c-4bf6-b590-ef9725488c89",
+    "State": "Active",
+    "LastUpdateStatus": "InProgress",
+    "LastUpdateStatusReason": "The function is being created.",
+    "LastUpdateStatusReasonCode": "Creating",
+    "PackageType": "Zip",
+    "Architectures": [
+        "x86_64"
+    ],
+    "EphemeralStorage": {
+        "Size": 512
+    },
+    "SnapStart": {
+        "ApplyOn": "None",
+        "OptimizationStatus": "Off"
+    },
+    "RuntimeVersionConfig": {
+        "RuntimeVersionArn": "arn:aws:lambda:us-east-1::runtime:9d15a516fef11563a8c452bd8d3fe5a5a120b73013e74783e925235557467534"
+    },
+    "LoggingConfig": {
+        "LogFormat": "Text",
+        "LogGroup": "/aws/lambda/vrp-update-status"
+    }
+}
+[3/5] Deploying API Gateway...
+Reusing API: y3oxbzxoxk
+{
+    "ApiEndpoint": "https://y3oxbzxoxk.execute-api.us-east-1.amazonaws.com",
+    "ApiId": "y3oxbzxoxk",
+    "ApiKeySelectionExpression": "$request.header.x-api-key",
+    "CorsConfiguration": {
+        "AllowCredentials": false,
+        "AllowHeaders": [
+            "content-type",
+            "authorization"
+        ],
+        "AllowMethods": [
+            "GET",
+            "POST",
+            "OPTIONS"
+        ],
+        "AllowOrigins": [
+            "*"
+        ],
+        "MaxAge": 0
+    },
+    "CreatedDate": "2026-12-17T18:10:34+00:00",
+    "DisableExecuteApiEndpoint": false,
+    "IpAddressType": "ipv4",
+    "Name": "vrp-http-api",
+    "ProtocolType": "HTTP",
+    "RouteSelectionExpression": "$request.method $request.path",
+    "Tags": {
+        "Project": "DeliveryRouteOptimization",
+        "Owner": "GroupPT"
+    }
+}
+{
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "RouteId": "ls634ma",
+    "RouteKey": "POST /jobs",
+    "Target": "integrations/7h7qruu"
+}
+{
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "RouteId": "dktsizm",
+    "RouteKey": "GET /jobs/{id}",
+    "Target": "integrations/iuv3an3"
+}
+{
+    "AutoDeploy": true,
+    "CreatedDate": "2026-12-17T18:10:45+00:00",
+    "DefaultRouteSettings": {
+        "DetailedMetricsEnabled": false
+    },
+    "DeploymentId": "9nqb14",
+    "LastDeploymentStatusMessage": "Successfully deployed stage with deployment ID '9nqb14'",
+    "LastUpdatedDate": "2026-12-24T16:18:14+00:00",
+    "RouteSettings": {},
+    "StageName": "$default",
+    "StageVariables": {},
+    "Tags": {}
+}
+
+aws: [ERROR]: An error occurred (ResourceConflictException) when calling the AddPermission operation: The statement id (apigw-post) provided already exists. Please provide a new statement id, or remove the existing statement.
+
+Additional error details:
+Type: User
+POST permission already exists or could not be added.
+
+aws: [ERROR]: An error occurred (ResourceConflictException) when calling the AddPermission operation: The statement id (apigw-get) provided already exists. Please provide a new statement id, or remove the existing statement.
+
+Additional error details:
+Type: User
+GET permission already exists or could not be added.
+[4/5] Configuring EventBridge...
+{
+    "RuleArn": "arn:aws:events:us-east-1:695095580252:rule/vrp-batch-failed-rule"
+}
+{
+    "FailedEntryCount": 0,
+    "FailedEntries": []
+}
+
+aws: [ERROR]: An error occurred (ResourceConflictException) when calling the AddPermission operation: The statement id (eb-failed) provided already exists. Please provide a new statement id, or remove the existing statement.
+
+Additional error details:
+Type: User
+EventBridge permission already exists or could not be added.
+[5/5] Verifying deployment...
+"Active"
+"Active"
+"Active"
+API ID: y3oxbzxoxk
+API Endpoint: https://y3oxbzxoxk.execute-api.us-east-1.amazonaws.com
+==========================================
+DEPLOYMENT COMPLETED
+API Endpoint: https://y3oxbzxoxk.execute-api.us-east-1.amazonaws.com
+==========================================
+==========================================
+DEPLOY STATUS: SUCCESS
+EXIT CODE: 0
+END UTC: 2026-12-24T16:18:24Z
+API ID: y3oxbzxoxk
+ENDPOINT: https://y3oxbzxoxk.execute-api.us-east-1.amazonaws.com
+LOG FILE: /home/cloudshell-user/CloudProject/evidence/deploy/deploy_20261224T161715Z.txt
+==========================================
+[SUCCESS] Deployment completed.
