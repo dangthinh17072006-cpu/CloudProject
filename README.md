@@ -11,7 +11,7 @@ Dự án mô phỏng bài toán định tuyến xe có ràng buộc tải trọn
 
 ## Cấu trúc Repository
 - `docs/`: Sơ đồ kiến trúc (`vrp-aws-architecture-v3.drawio`) và nhật ký AI (`AI_USAGE.md`).
-- `evidence/`: Bằng chứng kiểm thử (`deploy/`, `benchmark.md`, `benchmark_results.csv`, `e2e_*.txt`, `s3_public_access.json`, `validate_test.txt`, `cors_options_test.txt`, `cors_restricted_test.txt`, `batch_fail_*.json`).
+- `evidence/`: Bằng chứng kiểm thử (`deploy/`, `benchmark.md`, `benchmark_results.csv`, `e2e_*.txt`, `s3_public_access.json`, `validate_test.txt`, `cors_options_test.txt`, `cors_strict_evidence.txt`, `batch_fail_*.json`).
 - `infra/`: Script tự động khởi tạo (`setup.sh`), triển khai (`deploy.sh`) và dọn dẹp (`cleanup.sh`).
 - `lambdas/`: 3 hàm Lambda điều phối (`submit_job.py`, `get_job.py`, `update_status.py`).
 - `scripts/`: Script benchmark và kiểm thử (`benchmark_heuristics.py`, `e2e_test.sh`, `validate_test.sh`).
@@ -24,7 +24,7 @@ Dự án mô phỏng bài toán định tuyến xe có ràng buộc tải trọn
 - **Tuần 3:**
   - **Benchmark:** 16 lần chạy (4 kích thước 20/30/40/50 điểm × 4 cấu hình: `PATH_CHEAPEST_ARC`, `SAVINGS`, `PARALLEL_CHEAPEST_INSERTION` và `GLS`) lưu tại `evidence/benchmark_results.csv` và `evidence/benchmark.md`.
   - **Bảo mật S3:** 4 thiết lập Block Public Access đều bật (`true`) trong `evidence/s3_public_access.json`.
-  - **Validate & CORS:** `evidence/validate_test.txt` đạt **11/11 ca** đúng mã HTTP mong đợi (400/202); `evidence/cors_options_test.txt` ghi nhận `OPTIONS` HTTP 204 cùng các header CORS. Ngày 30/12, CORS được siết từ `*` về `http://localhost:5500` (`evidence/cors_restricted_test.txt`).
+  - **Validate & CORS:** `evidence/validate_test.txt` đạt **11/11 ca** đúng mã HTTP mong đợi (400/202); `evidence/cors_options_test.txt` ghi nhận `OPTIONS` HTTP 204 cùng các header CORS. Ngày 30/12, CORS được siết từ `*` về `http://localhost:5500` (`evidence/cors_strict_evidence.txt`).
   - **Batch FAILED & CloudWatch:** Ghi nhận job chuyển `FAILED`, log lỗi solver và lần gọi Lambda `vrp-update-status`.
   - **E2E & Deploy:** `evidence/e2e_20261223T173533Z.txt` xác nhận ca hợp lệ `8cf1ca6a` (`SUCCEEDED`, distance `18906.0` m, tải được JSON/map) và ca ép lỗi `cef1f0f8` (`FAILED`), kết luận **PASS**. Metadata ngày 24/12/2026 lưu cả lần deploy lỗi (exit 1) và lần chạy lại thành công (exit 0).
 
