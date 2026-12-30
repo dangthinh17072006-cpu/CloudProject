@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tối ưu tuyến giao hàng</title>
+<style>
+:root{color-scheme:light dark;--bg:#eef3f1;--panel:#fff;--ink:#132a26;--line:#b9ccc6;--go:#0b6e5f;--bad:#b3261e}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1d1a;--panel:#172a26;--ink:#e6f0ed;--line:#38524b;--go:#2f9e8a;--bad:#ff8a80}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:20px;padding:20px;min-height:100vh}
+h1{font-size:1.6rem;margin:0 0 16px;line-height:1.2}
+label{display:block;margin:12px 0 4px;font-weight:600}
+input,textarea{width:100%;padding:8px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:inherit;font:inherit}
+button{margin:16px 8px 0 0;padding:10px 16px;border:2px solid var(--go);border-radius:4px;background:var(--go);color:#fff;font:600 1rem inherit;cursor:pointer}
+button.alt{background:transparent;color:inherit}
+button:disabled{opacity:.5;cursor:wait}
+#status{font-size:1.25rem;font-weight:600;margin:0 0 8px;overflow-wrap:anywhere}
+#status.bad{color:var(--bad)}
+section{display:flex;flex-direction:column;min-width:0}
+iframe{flex:1;width:100%;min-height:420px;border:1px solid var(--line);border-radius:4px;background:var(--panel)}
+pre{background:var(--panel);padding:10px;max-height:180px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem}
+a{color:var(--go)}
+@media(max-width:760px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<div>
+  <h1>Tối ưu tuyến giao hàng</h1>
+  <label for="depot">Kho (vĩ độ, kinh độ)</label>
+  <input id="depot" value="10.85, 106.77">
+  <label for="orders">Đơn hàng, mỗi dòng một điểm</label>
+  <textarea id="orders" rows="6">10.80, 106.70
+10.78, 106.69
+10.82, 106.72</textarea>
+  <label for="vehicles">Số xe</label>
+  <input id="vehicles" type="number" min="1" max="50" value="2">
+  <button id="run">Tìm tuyến đường</button>
+  <button id="invalid" class="alt">Gửi dữ liệu sai</button>
+</div>
+<section>
+  <p id="status" role="status">Bấm “Tìm tuyến đường” để bắt đầu.</p>
+  <p><a id="link" target="_blank" rel="noopener" hidden>Mở bản đồ trong tab mới</a></p>
+  <iframe id="map" title="Bản đồ tuyến đường"></iframe>
+  <pre id="log">Phản hồi của API sẽ hiện ở đây.</pre>
+</section>
+</main>
+<script>
+const API = "https://y3oxbzxoxk.execute-api.us-east-1.amazonaws.com";
+const $ = id => document.getElementById(id);
+
+function say(text, bad) { $("status").textContent = text; $("status").className = bad ? "bad" : ""; }
+function busy(on) { $("run").disabled = $("invalid").disabled = on; }
+function clearMap() { $("map").removeAttribute("src"); $("link").hidden = true; }
+
+function point(text) {
+  const p = text.split(",").map(s => s.trim());
+  if (p.length !== 2 || p.some(s => s === "" || isNaN(s))) throw new Error("Sai định dạng tọa độ: " + text);
+  return { lat: Number(p[0]), lon: Number(p[1]) };
+}
+
+async function call(path, options) {
+  const res = await fetch(API + path, options);
+  const data = await res.json().catch(() => ({}));
+  $("log").textContent = "HTTP " + res.status + "\n" + JSON.stringify(data, null, 2);
+  return { res, data };
+}
+
+const post = body => call("/jobs", { method: "POST", headers: { "content-type": "application/json" }, body });
+
+async function guard(task) {
+  busy(true); clearMap();
+  try { await task(); }
+  catch (e) {
+    say(e instanceof TypeError ? "Không gọi được API. Kiểm tra mạng, Learner Lab và địa chỉ http://localhost:5500." : e.message, true);
+  }
+  busy(false);
+}
+
+$("run").onclick = () => guard(async () => {
+  const body = {
+    depot: point($("depot").value),
+    orders: $("orders").value.split("\n").filter(l => l.trim()).map(point),
+    num_vehicles: Number($("vehicles").value)
+  };
+  say("Đang gửi đơn…");
+  const { res, data } = await post(JSON.stringify(body));
+  if (res.status !== 202) throw new Error(data.error || "Gửi đơn thất bại, HTTP " + res.status);
+  const start = Date.now();
+  while (Date.now() - start < 600000) {
+    await new Promise(r => setTimeout(r, 4000));
+    const { res: r, data: job } = await call("/jobs/" + data.job_id);
+    if (!r.ok) throw new Error(job.error || "Không đọc được trạng thái, HTTP " + r.status);
+    const sec = Math.round((Date.now() - start) / 1000);
+    if (job.status === "FAILED") throw new Error("Job " + data.job_id + " thất bại (FAILED).");
+    if (job.status === "SUCCEEDED") {
+      say("Xong sau " + sec + " giây. Tổng quãng đường: " + (job.total_distance / 1000).toFixed(2) + " km");
+      if (job.map_url) { $("map").src = $("link").href = job.map_url; $("link").hidden = false; }
+      return;
+    }
+    say("Job " + data.job_id + ": " + job.status + " (" + sec + " giây)");
+  }
+  throw new Error("Quá 10 phút chưa xong. Mở AWS Batch để kiểm tra job " + data.job_id + ".");
+});
+
+$("invalid").onclick = () => guard(async () => {
+  const { res, data } = await post("{abc");
+  say("API từ chối dữ liệu sai: HTTP " + res.status + (data.error ? ", " + data.error : ""));
+});
+</script>
+</body>
+</html>
