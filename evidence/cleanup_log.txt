@@ -1,0 +1,78 @@
+Xoa TOAN BO tai nguyen VRP trong tai khoan 695095580252? (go 'yes'): {
+    "jobQueueName": "vrp-queue",
+    "jobQueueArn": "arn:aws:batch:us-east-1:695095580252:job-queue/vrp-queue"
+}
+{
+    "computeEnvironmentName": "vrp-fargat",
+    "computeEnvironmentArn": "arn:aws:batch:us-east-1:695095580252:compute-environment/vrp-fargat"
+}
+
+aws: [ERROR]: An error occurred (ClientException) when calling the DeleteComputeEnvironment operation: Cannot delete, found existing JobQueue relationship.
+{
+    "repository": {
+        "repositoryArn": "arn:aws:ecr:us-east-1:695095580252:repository/vrp-ortools-solver",
+        "registryId": "695095580252",
+        "repositoryName": "vrp-ortools-solver",
+        "repositoryUri": "695095580252.dkr.ecr.us-east-1.amazonaws.com/vrp-ortools-solver",
+        "createdAt": "2026-12-10T22:53:08.687000+00:00",
+        "imageTagMutability": "MUTABLE"
+    }
+}
+{
+    "TableDescription": {
+        "TableName": "VRPJobs",
+        "TableStatus": "DELETING",
+        "ProvisionedThroughput": {
+            "NumberOfDecreasesToday": 0,
+            "ReadCapacityUnits": 0,
+            "WriteCapacityUnits": 0
+        },
+        "TableSizeBytes": 0,
+        "ItemCount": 0,
+        "TableArn": "arn:aws:dynamodb:us-east-1:695095580252:table/VRPJobs",
+        "TableId": "4906ca4e-6ecc-4510-9710-7b1fce14498d",
+        "BillingModeSummary": {
+            "BillingMode": "PAY_PER_REQUEST",
+            "LastUpdateToPayPerRequestDateTime": "2026-12-10T22:49:22.438000+00:00"
+        },
+        "TableClassSummary": {
+            "TableClass": "STANDARD"
+        },
+        "DeletionProtectionEnabled": false
+    }
+}
+delete: s3://delivery-route-optimization-grouppt/jobs/002b3e38/result.json
+delete: s3://delivery-route-optimization-grouppt/jobs/002b3e38/input.json
+delete: s3://delivery-route-optimization-grouppt/jobs/002b3e38/map.html
+delete: s3://delivery-route-optimization-grouppt/jobs/26525b7f/input.json
+delete: s3://delivery-route-optimization-grouppt/jobs/26525b7f/map.html
+delete: s3://delivery-route-optimization-grouppt/jobs/60834b0e/map.html
+delete: s3://delivery-route-optimization-grouppt/jobs/60834b0e/result.json
+delete: s3://delivery-route-optimization-grouppt/jobs/6cc99268/map.html
+delete: s3://delivery-route-optimization-grouppt/jobs/60834b0e/input.json
+delete: s3://delivery-route-optimization-grouppt/jobs/26525b7f/result.json
+delete: s3://delivery-route-optimization-grouppt/jobs/2fb134c9/input.json
+delete: s3://delivery-route-optimization-grouppt/jobs/2fb134c9/result.json
+delete: s3://delivery-route-optimization-grouppt/jobs/2fb134c9/map.html
+delete: s3://delivery-route-optimization-grouppt/jobs/6cc99268/input.json
+delete: s3://delivery-route-optimization-grouppt/jobs/6cc99268/result.json
+delete: s3://delivery-route-optimization-grouppt/jobs/7f17a86b/input.json
+delete: s3://delivery-route-optimization-grouppt/jobs/7f17a86b/map.html
+delete: s3://delivery-route-optimization-grouppt/jobs/7f17a86b/result.json
+delete: s3://delivery-route-optimization-grouppt/jobs/894efe49/input.json
+delete: s3://delivery-route-optimization-grouppt/jobs/894efe49/map.html
+delete: s3://delivery-route-optimization-grouppt/jobs/8dd97c7d/input.json
+delete: s3://delivery-route-optimization-grouppt/jobs/8cf1ca6a/input.json
+delete: s3://delivery-route-optimization-grouppt/jobs/8cf1ca6a/map.html
+delete: s3://delivery-route-optimization-grouppt/jobs/894efe49/result.json
+delete: s3://delivery-route-optimization-grouppt/jobs/a58cea6e/input.json
+delete: s3://delivery-route-optimization-grouppt/jobs/8cf1ca6a/result.json
+delete: s3://delivery-route-optimization-grouppt/jobs/a58cea6e/map.html
+delete: s3://delivery-route-optimization-grouppt/jobs/cef1f0f8/input.json
+delete: s3://delivery-route-optimization-grouppt/jobs/ce875991/input.json
+delete: s3://delivery-route-optimization-grouppt/jobs/a58cea6e/result.json
+delete: s3://delivery-route-optimization-grouppt/jobs/f6c44f95/input.json
+delete: s3://delivery-route-optimization-grouppt/jobs/f6c44f95/map.html
+delete: s3://delivery-route-optimization-grouppt/jobs/f6c44f95/result.json
+remove_bucket: delivery-route-optimization-grouppt
+Da xoa. Kiem tra lai trong console va Cost Explorer.

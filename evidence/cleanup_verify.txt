@@ -1,0 +1,37 @@
+=== Batch Queues ===
+[]
+=== Batch CE ===
+[]
+=== Batch Job Defs (ACTIVE) ===
+[]
+=== API Gateway ===
+[]
+=== Lambda ===
+[
+    "RedshiftOverwatch",
+    "RedshiftEventSubscription",
+    "MainMonitoringFunction",
+    "RoleCreationFunction",
+    "ModLabRole"
+]
+=== DynamoDB ===
+{
+    "TableNames": []
+}
+=== ECR ===
+[]
+=== S3 ===
+=== CloudWatch Logs ===
+[
+    "/aws/lambda/RedshiftEventSubscription",
+    "/aws/lambda/RedshiftOverwatch",
+    "/aws/lambda/RoleCreationFunction"
+]
+=== EventBridge Rules ===
+[
+    "MonitoringRule",
+    "resourceFunctionRule",
+    "voc-codebuild-cw-rule",
+    "voc-ec2-cw-rule",
+    "vrp-batch-failed-rule"
+]
