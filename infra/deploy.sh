@@ -179,7 +179,7 @@ fi
 # CORS (cau hinh tren HTTP API de tao lai API khong bi mat)
 aws apigatewayv2 update-api \
     --api-id "$API_ID" \
-    --cors-configuration '{"AllowOrigins":["*"],"AllowMethods":["GET","POST","OPTIONS"],"AllowHeaders":["content-type","authorization"]}'
+    --cors-configuration '{"AllowOrigins":["http://localhost:5500"],"AllowMethods":["GET","POST","OPTIONS"],"AllowHeaders":["content-type"]}'
 
 SUBMIT_ARN="$(aws lambda get-function \
     --function-name vrp-submit-job \
