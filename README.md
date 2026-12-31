@@ -7,13 +7,13 @@
 - **S3 Bucket:** `delivery-route-optimization-grouppt`
 - **HTTP API:** `https://y3oxbzxoxk.execute-api.us-east-1.amazonaws.com` (đã xóa khi dọn dẹp)
 
-> **Trạng thái ngày 31/12/2026:** tài nguyên của dự án đã được dọn dẹp (`evidence/cleanup_verify.txt`), trừ rule EventBridge `vrp-batch-failed-rule`. Muốn chạy lại phải triển khai theo mục bên dưới.
+> **Trạng thái ngày 31/12/2026:** tài nguyên của dự án đã được dọn dẹp (`evidence/cleanup_verify.txt`); rule EventBridge `vrp-batch-failed-rule` còn sót đã được xóa sau đó (`evidence/eventbridge_cleanup.txt`). Muốn chạy lại phải triển khai theo mục bên dưới.
 
 Dự án mô phỏng bài toán định tuyến xe có ràng buộc tải trọng và cửa sổ thời gian (CVRPTW). Google OR-Tools chạy trong Docker container trên AWS Batch (Fargate); kết quả JSON và bản đồ Folium được lưu trên S3. API Gateway và Lambda cung cấp luồng gửi job và tra cứu trạng thái bất đồng bộ.
 
 ## Cấu trúc Repository
 - `docs/`: Sơ đồ kiến trúc (`vrp-aws-architecture-v3.drawio`) và nhật ký AI (`AI_USAGE.md`).
-- `evidence/`: Bằng chứng kiểm thử (`deploy/`, `benchmark.md`, `benchmark_results.csv`, `e2e_*.txt`, `s3_public_access.json`, `validate_test.txt`, `cors_options_test.txt`, `cors_strict_evidence.txt`, `batch_fail_*.json`, `cleanup_log.txt`, `cleanup_verify.txt`, `billing_final.png`).
+- `evidence/`: Bằng chứng kiểm thử (`deploy/`, `benchmark.md`, `benchmark_results.csv`, `e2e_*.txt`, `s3_public_access.json`, `validate_test.txt`, `cors_options_test.txt`, `cors_strict_evidence.txt`, `batch_fail_*.json`, `cleanup_log.txt`, `cleanup_verify.txt`, `eventbridge_cleanup.txt`, `billing_final.png`).
 - `infra/`: Script tự động khởi tạo (`setup.sh`), triển khai (`deploy.sh`) và dọn dẹp (`cleanup.sh`).
 - `lambdas/`: 3 hàm Lambda điều phối (`submit_job.py`, `get_job.py`, `update_status.py`).
 - `scripts/`: Script benchmark và kiểm thử (`benchmark_heuristics.py`, `e2e_test.sh`, `validate_test.sh`).
@@ -33,7 +33,7 @@ Dự án mô phỏng bài toán định tuyến xe có ràng buộc tải trọn
 - **Tuần 4:**
   - **CORS:** Chỉ cho phép origin `http://localhost:5500` (`evidence/cors_strict_evidence.txt`).
   - **Web demo & E2E:** `web/index.html` gửi job, theo dõi trạng thái (poll mỗi 4 giây) và hiển thị bản đồ. Chạy thử E2E với bộ mẫu TP.HCM (2 xe, 3 đơn) — job `002b3e38` (`SUCCEEDED` sau 47 giây, `23696` m ≈ `23.70 km`, xuất đủ `input.json`, `result.json`, `map.html`). Video demo: https://youtu.be/vezEHJFXiKI.
-  - **Chi phí & dọn dẹp:** Cost Explorer ghi nhận `0.02 USD` trước khi dọn dẹp (`evidence/billing_final.png`); kết quả dọn dẹp lưu trong `evidence/cleanup_log.txt` và `evidence/cleanup_verify.txt`.
+  - **Chi phí & dọn dẹp:** Cost Explorer ghi nhận `0.02 USD` trước khi dọn dẹp (`evidence/billing_final.png`); kết quả dọn dẹp lưu trong `evidence/cleanup_log.txt` và `evidence/cleanup_verify.txt`. Rule `vrp-batch-failed-rule` được xóa sau đó, lúc 15:09 ngày 31/12 (`evidence/eventbridge_cleanup.txt`, commit `b9f7b77`).
 
 ## Kiến trúc & Luồng hoạt động
 1. Client gửi `POST /jobs` kèm `depot` và danh sách `orders` → API Gateway → `vrp-submit-job`.
